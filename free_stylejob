@@ -1,0 +1,31 @@
+
+job('full-freestyle-seed-job') {
+
+    description('Job created using Seed Job and stored in Git')
+
+    label('linux')
+
+    logRotator {
+        numToKeep(10)
+    }
+
+    parameters {
+        stringParam('ENV', 'dev', 'Environment')
+        booleanParam('DEPLOY', true, 'Deploy or not')
+    }
+
+    triggers {
+        cron('H/1 * * * *')
+    }
+
+    steps {
+        shell('''
+            echo "Hello from Seed Job"
+            echo "ENV=$ENV"
+            echo "DEPLOY=$DEPLOY"
+            date
+        ''')
+    }
+}
+EOF
+
